@@ -1,4 +1,4 @@
-import css from "./SearchBar.module.css"
+import css from './SearchBar.module.css'
 import { toast } from 'react-hot-toast';
 
 interface SearchBarProps {
@@ -8,10 +8,10 @@ interface SearchBarProps {
 export default function SearchBar({ onSubmit }: SearchBarProps) {
 
     const handleForm = (formData: FormData) => {
-        const query = formData.get("query") as string;
+        const query = formData.get('query') as string;
 
-        if (query === "") {
-            toast.error("Please enter search query!");
+        if (query === '') {
+            toast.error('Please enter search query!');
             return;
         }
         onSubmit(query);
@@ -22,22 +22,22 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
         <div className={css.container}>
             <a
                 className={css.link}
-                href="https://www.themoviedb.org/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href='https://www.themoviedb.org/'
+                target='_blank'
+                rel='noopener noreferrer'
             >
                 Powered by TMDB
             </a>
             <form className={css.form} action={handleForm}>
                  <input
                     className={css.input}
-                    type="text"
-                    name="query"
-                    autoComplete="off"
-                    placeholder="Search movies..."
+                    type='text'
+                    name='query'
+                    autoComplete='off'
+                    placeholder='Search movies...'
                     autoFocus
                 />
-            <button className={css.button} type="submit">
+            <button className={css.button} type='submit'>
                 Search
             </button>
             </form>

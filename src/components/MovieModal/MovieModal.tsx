@@ -1,6 +1,6 @@
-import { createPortal } from "react-dom";
-import { useEffect } from "react";
-import css from "./MovieModal.module.css";
+import { createPortal } from 'react-dom';
+import { useEffect } from 'react';
+import css from './MovieModal.module.css';
 import type { Movie } from '../../types/movie'
 import noImage from '../../images/noImage.jpg'
 
@@ -19,17 +19,17 @@ export default function MovieModal({ onClose, selectedMovie: { backdrop_path, ti
 
     useEffect(() => {
 	  const handleKeyDown = (event: KeyboardEvent) => {
-	    if (event.key === "Escape") {
+	    if (event.key === 'Escape') {
 	      onClose();
 	    }
 	  };
 	
-	  document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
+	  document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
 	
 	  return () => {
-	    document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+	    document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
 	  };
 	}, [onClose]);
 
@@ -38,9 +38,9 @@ export default function MovieModal({ onClose, selectedMovie: { backdrop_path, ti
                     : noImage;
 
     return createPortal(
-        <div className={css.backdrop} role="dialog" aria-modal="true" onClick={handleBackdropClick}>
+        <div className={css.backdrop} role='dialog' aria-modal='true' onClick={handleBackdropClick}>
           <div className={css.modal}>
-            <button className={css.closeButton} aria-label="Close modal" onClick={onClose}>
+            <button className={css.closeButton} aria-label='Close modal' onClick={onClose}>
               &times;
             </button>
             <img

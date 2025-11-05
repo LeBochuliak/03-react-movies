@@ -5,7 +5,7 @@ import SearchBar from '../SearchBar/SearchBar'
 import MovieGrid from '../MovieGrid/MovieGrid'
 import Loader from '../Loader/Loader'
 import ErrorMessage from '../ErrorMessage/ErrorMessage'
-import MovieModal from "../MovieModal/MovieModal"
+import MovieModal from '../MovieModal/MovieModal'
 import fetchMovies from '../../services/movieService'
 import { Toaster } from 'react-hot-toast';
 import { toast } from 'react-hot-toast';
@@ -47,10 +47,10 @@ export default function App() {
       setIsLoading(false);
     }
   }
-
+  
   return (
     <div className={css.app}>
-      <Toaster position="top-center"/>
+      <Toaster position='top-center'/>
       <SearchBar onSubmit={handleSearch}/>
       {movies.length > 0 && <MovieGrid movies={movies} onClick={handleClickMovieGrid}/>}
       {isLoading && <Loader />}

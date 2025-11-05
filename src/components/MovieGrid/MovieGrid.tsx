@@ -23,7 +23,7 @@ export default function MovieGrid({ movies, onClick }: MovieGridProps) {
 		                     className={css.image}
 		                     src={imageUrl}
 		                      alt={movie.title}
-		                      loading="lazy"
+		                      loading='lazy'
 		                    />
 	                        <h2 className={css.title}>{movie.title}</h2>
                         </div>

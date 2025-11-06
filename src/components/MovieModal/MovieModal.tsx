@@ -6,10 +6,10 @@ import noImage from '../../images/noImage.jpg'
 
 interface MovieModalProps {
   onClose: () => void;
-  selectedMovie: Movie;
+  movie: Movie;
 }
 
-export default function MovieModal({ onClose, selectedMovie: { backdrop_path, title, overview, release_date, vote_average }}: MovieModalProps) {
+export default function MovieModal({ onClose, movie: { backdrop_path, title, overview, release_date, vote_average }}: MovieModalProps) {
   
     const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => { 
         if (event.target === event.currentTarget) {

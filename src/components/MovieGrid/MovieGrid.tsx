@@ -4,11 +4,11 @@ import noImage from '../../images/noImage.jpg'
 
 interface MovieGridProps {
     movies: Movie[];
-    onClick: (movie: Movie) => void;
+    onSelect: (movie: Movie) => void;
 }
 
 
-export default function MovieGrid({ movies, onClick }: MovieGridProps) {
+export default function MovieGrid({ movies, onSelect }: MovieGridProps) {
     
     return (
         <ul className={css.grid}>
@@ -17,7 +17,7 @@ export default function MovieGrid({ movies, onClick }: MovieGridProps) {
                     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
                     : noImage;
                 return (
-                    <li key={movie.id} onClick={() => onClick(movie)}>
+                    <li key={movie.id} onClick={() => onSelect(movie)}>
                         <div className={css.card}>
                             <img
 		                     className={css.image}
